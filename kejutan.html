@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hy Sayang jelek ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f1724; /* deep navy */
+      --bg2:#1f2937; /* slate */
+      --gold:#E4C77A;
+      --accent:#FF6B9A;
+      --glass: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Poppins,system-ui,Arial;background:linear-gradient(135deg,var(--bg1),var(--bg2));color:#fff}
+    .container{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:36px}
+
+    .card{
+      width:100%;max-width:980px;border-radius:16px;padding:36px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter: blur(6px);box-shadow:0 10px 40px rgba(2,6,23,0.6);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.04)
+    }
+
+    header{display:flex;align-items:center;gap:18px}
+    .logo{
+      width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,var(--gold),#ffd89b);display:flex;align-items:center;justify-content:center;color:#111;font-weight:700;font-family:Playfair Display,serif;font-size:18px;box-shadow:0 4px 20px rgba(0,0,0,0.4)
+    }
+    h1{margin:0;font-family:Playfair Display,serif;font-size:34px;color:var(--gold)}
+    p.lead{margin:6px 0 18px;color:rgba(255,255,255,0.85)}
+
+    .row{display:flex;gap:28px;align-items:stretch}
+    .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+    .right{width:360px}
+
+    .card-inner{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));padding:24px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+
+    .big-note{font-family:Playfair Display,serif;font-size:20px;margin:0 0 12px}
+    .message{font-size:16px;line-height:1.6;color:rgba(255,255,255,0.9)}
+
+    .cta{display:flex;gap:12px;margin-top:20px}
+    .btn{padding:12px 18px;border-radius:12px;border:0;cursor:pointer;font-weight:600}
+    .btn-gold{background:linear-gradient(90deg,var(--gold),#f4e09a);color:#111}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:inherit}
+
+    .photo{height:220px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.45);font-size:14px}
+
+    footer{margin-top:18px;color:rgba(255,255,255,0.6);font-size:13px}
+
+    /* Hearts animation */
+    .hearts{position:absolute;inset:0;pointer-events:none}
+    .heart{position:absolute;width:18px;height:18px;background:var(--accent);transform:rotate(45deg);border-radius:3px;opacity:0.9}
+    .heart:before,.heart:after{content:'';position:absolute;width:18px;height:18px;background:var(--accent);border-radius:50%}
+    .heart:before{top:-9px;left:0}
+    .heart:after{left:-9px;top:0}
+
+    /* modal overlay */
+    .overlay{position:fixed;inset:0;background:linear-gradient(180deg, rgba(2,6,23,0.7), rgba(2,6,23,0.85));display:flex;align-items:center;justify-content:center;z-index:30}
+    .popup{width:92%;max-width:720px;background:linear-gradient(180deg,#071022,rgba(255,255,255,0.02));padding:32px;border-radius:16px;text-align:center;border:1px solid rgba(255,255,255,0.04)}
+    .popup h2{font-family:Playfair Display,serif;margin:0 0 12px;font-size:34px;color:var(--gold)}
+    .popup p{margin:0 0 18px}
+
+    .confetti{position:fixed;inset:0;pointer-events:none;z-index:20}
+
+    @media (max-width:880px){.row{flex-direction:column}.right{width:100%}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="hearts" id="hearts"></div>
+
+      <header>
+        <div class="logo">♥️</div>
+        <div>
+          <h1>Hello My MJ</h1>
+          <p class="lead">This For You From EL PARKER</p>
+        </div>
+      </header>
+
+      <div class="row" style="margin-top:22px">
+        <div class="left">
+          <div class="card-inner">
+            <p class="big-note">Hallo <span id="hername">Sayang</span> 💕</p>
+            <p class="message">Hy Babyy <strong>ini untukmu</strong> Suprise hehehehe mwahhh🤭🤭</p>
+
+            <div class="cta">
+              <button class="btn btn-gold" id="openBtn">Klik sini sayang sini</button>
+              <button class="btn btn-ghost" id="playBtn">▶️ Ini Cuma Musik</button>
+              <button class="btn btn-ghost" id="pauseBtn">⏸️ Pause</button>
+            </div>
+
+            <footer>永遠に愛し合い続けますように💕</footer>
+          </div>
+        </div>
+
+        <div class="right">
+          <div class="photo" id="photoBox" style="background-image:url('foto2.jpg'); background-size:cover; background-position:center;"></div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- overlay surprise -->
+  <!-- overlay sambutan pertama -->
+<div class="overlay" id="welcomeOverlay">
+  <div class="popup">
+    <h2>Hai My MJ💖</h2>
+    <p>Hayolhooo apa ini wkkwkw🤭</p>
+    <button class="btn btn-gold" id="welcomeBtn">Klik sini 💕</button>
+  </div>
+</div>
+
+<!-- overlay utama (isi kejutan cinta) -->
+<div class="overlay" id="overlay" style="display:none;">
+  <div class="popup">
+    <h2>EL PARKER</h2>
+    <p>Hy My MJ, semoga hari mu menyenangkan disetiap hari nya, lelah mu selalu menjadi sesuatu yang berharga, semangat jalanin hari hari mu, So sorry aku masih belum bisa berada di dekat mu 💕💕</p>
+    <button class="btn btn-gold" id="revealBtn">LOVE YOU 💕</button>
+  </div>
+</div>
+
+<!-- MUSIK -->
+<audio id="romanceAudio" src="Dream.mp3" loop preload="auto"></audio>
+
+<script>
+  const welcomeOverlay = document.getElementById('welcomeOverlay');
+  const overlay = document.getElementById('overlay');
+  const welcomeBtn = document.getElementById('welcomeBtn');
+  const openBtn = document.getElementById('openBtn');
+  const revealBtn = document.getElementById('revealBtn');
+  const audio = document.getElementById('romanceAudio');
+  const playBtn = document.getElementById('playBtn');
+  const pauseBtn = document.getElementById('pauseBtn');
+
+  // Saat pertama kali buka, tampilkan overlay sambutan
+  window.addEventListener('load', () => {
+    welcomeOverlay.style.display = 'flex';
+  });
+
+  // Klik tombol "Lanjut 💕"
+  welcomeBtn.addEventListener('click', () => {
+    // tutup overlay dengan animasi fade
+    welcomeOverlay.style.transition = 'opacity 0.6s ease';
+    welcomeOverlay.style.opacity = '0';
+    setTimeout(() => {
+      welcomeOverlay.style.display = 'none';
+    }, 600);
+
+    // Mulai musik (setelah klik)
+    if (audio.paused) {
+      audio.volume = 0; // mulai dari 0 biar smooth
+      audio.play().then(() => {
+        let fadeIn = setInterval(() => {
+          if (audio.volume < 1.0) {
+            audio.volume += 0.1;
+          } else {
+            clearInterval(fadeIn);
+          }
+        }, 200);
+      }).catch(err => {
+        console.log("Autoplay diblokir:", err);
+      });
+    }
+  });
+
+  // Klik tombol "Buka Kejutan 💝"
+  openBtn.addEventListener('click', () => {
+    overlay.style.display = 'flex';
+  });
+
+  // Klik tombol "Buka Sekarang"
+  revealBtn.addEventListener('click', () => {
+    overlay.style.display = 'none';
+    playConfetti();
+  });
+
+  // Tombol play & pause manual
+  playBtn.addEventListener('click', () => audio.play());
+  pauseBtn.addEventListener('click', () => audio.pause());
+
+  function playConfetti() {
+    console.log("🎉 Confetti mulai!");
+  }
+</script>
+
+
+
+
+
+  <canvas class="confetti" id="confettiCanvas"></canvas>
+
+  <!-- music: Replace the src value with your chosen MP3 URL. If you have a local file, place it next to this HTML and change src to its filename. -->
+ <audio id="romanceAudio" loop>
+  <source src="kejutan/Dream.mp3" type="audio/mpeg">
+</audio>
+
+
+  <script>
+    // Simple hearts generator
+    const heartsEl = document.getElementById('hearts');
+    function spawnHeart(){
+      const h = document.createElement('div');
+      h.className='heart';
+      const size = Math.random()*22 + 8;
+      h.style.width = size+'px';
+      h.style.height = size+'px';
+      h.style.left = Math.random()*100 + '%';
+      h.style.top = Math.random()*85 + '%';
+      h.style.opacity = 0.9;
+      heartsEl.appendChild(h);
+      setTimeout(()=>{h.style.transform='translateY(-60px) scale(1.3) rotate(20deg)';h.style.opacity=0;h.style.transition='all 2.8s ease-out';},50);
+      setTimeout(()=>h.remove(),3200);
+    }
+    setInterval(spawnHeart,600);
+
+    // overlay controls
+    const overlay = document.getElementById('overlay');
+    const openBtn = document.getElementById('openBtn');
+    const revealBtn = document.getElementById('revealBtn');
+    const audio = document.getElementById('romanceAudio');
+    const playBtn = document.getElementById('playBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+
+    // Try autoplay (browsers often block; button will start if blocked)
+    function tryPlay(){
+      audio.play().catch(()=>{/* blocked */});
+    }
+
+    // Open overlay via button
+    openBtn.addEventListener('click', ()=>{overlay.style.display='flex'});
+
+    // Play/Pause
+    playBtn.addEventListener('click', ()=>{audio.play();});
+    pauseBtn.addEventListener('click', ()=>{audio.pause();});
+
+    // Reveal surprise
+    revealBtn.addEventListener('click', ()=>{
+      overlay.style.display='none';
+      playConfetti();
+      // small personalized message
+      document.querySelector('.message').innerHTML = `Hy, <strong>${document.getElementById('hername').textContent}</strong> — Aku lagi gabut aja hehehe`;
+      tryPlay();
+    });
+
+    // Personalization: replace name if present in URL hash (e.g. #name=Rina)
+    function readNameFromHash(){
+      try{
+        const hash = location.hash.substring(1);
+        if(!hash) return;
+        const pairs = new URLSearchParams(hash);
+        if(pairs.has('name')){
+          const n=decodeURIComponent(pairs.get('name'));
+          document.getElementById('hername').textContent = n;
+          document.title = `Untukmu, ${n} ✨`;
+        }
+      }catch(e){}
+    }
+    readNameFromHash();
+
+    // Confetti
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const ctx = confettiCanvas.getContext('2d');
+    function resizeCanvas(){confettiCanvas.width = innerWidth; confettiCanvas.height = innerHeight}
+    window.addEventListener('resize', resizeCanvas); resizeCanvas();
+
+    let confettiParticles = [];
+    function startConfetti(){
+      for(let i=0;i<120;i++){
+        confettiParticles.push({x:Math.random()*confettiCanvas.width,y:Math.random()*-confettiCanvas.height*0.5, r:Math.random()*6+4, vx:(Math.random()-0.5)*2, vy:Math.random()*3+2, angle:Math.random()*360, color: `hsl(${Math.random()*50+320},80%,60%)`});
+      }
+    }
+    function drawConfetti(){
+      ctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);
+      confettiParticles.forEach((p)=>{
+        p.x += p.vx; p.y += p.vy; p.angle += 6;
+        if(p.y>confettiCanvas.height+20){p.y = -10; p.x = Math.random()*confettiCanvas.width}
+        ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.angle*Math.PI/180);
+        ctx.fillStyle = p.color; ctx.fillRect(-p.r/2, -p.r/2, p.r, p.r*0.6);
+        ctx.restore();
+      });
+      requestAnimationFrame(drawConfetti);
+    }
+    function playConfetti(){startConfetti(); drawConfetti();}
+
+    // small UX: try autoplay once after load
+    window.addEventListener('load', ()=>{tryPlay();});
+
+    // HOW TO CUSTOMIZE (visible in file):
+    // - Ganti teks nama: ubah element #hername, atau buka file dengan hash: surprise-romantic-music.html#name=NamaKekasih
+    // - Ganti musik: ubah atribut <source src="..."> di tag <audio>
+    // - Masukkan foto: ganti innerHTML/photoBox style to background-image in #photoBox
+
+  </script>
+</body>
+</html>
